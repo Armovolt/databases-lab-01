@@ -1,0 +1,40 @@
+Archive: library-20261205-181231-449.archive.gz; bytes: 681876
+2026-12-05T18:12:33.105+0200	preparing collections to restore from
+2026-12-05T18:12:33.115+0200	reading metadata for `library_lab06_restore.users` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.115+0200	reading metadata for `library_lab06_restore.authors` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.115+0200	reading metadata for `library_lab06_restore.books_benchmark` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.115+0200	reading metadata for `library_lab06_restore.available_books` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.115+0200	reading metadata for `library_lab06_restore.books` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.124+0200	restoring `library_lab06_restore.available_books` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.136+0200	finished restoring `library_lab06_restore.available_books` (0 documents, 0 failures)
+2026-12-05T18:12:33.145+0200	restoring `library_lab06_restore.books` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.156+0200	finished restoring `library_lab06_restore.books` (10 documents, 0 failures)
+2026-12-05T18:12:33.164+0200	restoring `library_lab06_restore.users` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.174+0200	finished restoring `library_lab06_restore.users` (10 documents, 0 failures)
+2026-12-05T18:12:33.183+0200	restoring `library_lab06_restore.authors` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.193+0200	finished restoring `library_lab06_restore.authors` (10 documents, 0 failures)
+2026-12-05T18:12:33.201+0200	restoring `library_lab06_restore.books_benchmark` from "archive `D:\\databases-lab-01\\lab06-mongodb\\backups\\library-20261205-181231-449.archive.gz`"
+2026-12-05T18:12:33.872+0200	finished restoring `library_lab06_restore.books_benchmark` (100000 documents, 0 failures)
+2026-12-05T18:12:33.872+0200	restoring indexes for collection `library_lab06_restore.books_benchmark` from metadata
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"catalog_code_unique", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"catalog_code", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"publication_year_1", "v":2}, Key:bson.D{bson.E{Key:"publication_year", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"genres_multikey", "v":2}, Key:bson.D{bson.E{Key:"genres", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	restoring indexes for collection `library_lab06_restore.books` from metadata
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"catalog_code_unique", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"catalog_code", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"publication_year_1", "v":2}, Key:bson.D{bson.E{Key:"publication_year", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"genres_multikey", "v":2}, Key:bson.D{bson.E{Key:"genres", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"available_year", "v":2}, Key:bson.D{bson.E{Key:"available", Value:1}, bson.E{Key:"publication_year", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"name":"author_year", "v":2}, Key:bson.D{bson.E{Key:"author_id", Value:1}, bson.E{Key:"publication_year", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"default_language":"none", "language_override":"language", "name":"book_text", "textIndexVersion":3, "v":2, "weights":bson.D{bson.E{Key:"description", Value:2}, bson.E{Key:"search_terms", Value:1}, bson.E{Key:"title", Value:5}}}, Key:bson.D{bson.E{Key:"_fts", Value:"text"}, bson.E{Key:"_ftsx", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	restoring indexes for collection `library_lab06_restore.users` from metadata
+2026-12-05T18:12:33.872+0200	index: &idx.IndexDocument{Options:bson.M{"2dsphereIndexVersion":3, "name":"user_location_2dsphere", "v":2}, Key:bson.D{bson.E{Key:"location", Value:"2dsphere"}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-12-05T18:12:33.872+0200	no indexes to restore for collection `library_lab06_restore.available_books`
+2026-12-05T18:12:33.872+0200	no indexes to restore for collection `library_lab06_restore.authors`
+2026-12-05T18:12:34.397+0200	100030 document(s) restored successfully. 0 document(s) failed to restore.
+{
+  books: 10,
+  authors: 10,
+  users: 10,
+  books_benchmark: 100000,
+  available_books: 6
+}

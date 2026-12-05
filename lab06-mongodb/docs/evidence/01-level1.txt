@@ -1,0 +1,193 @@
+{
+  collection: 'books',
+  count: 10
+}
+{
+  collection: 'authors',
+  count: 10
+}
+{
+  collection: 'users',
+  count: 10
+}
+CRUD
+{
+  acknowledged: true,
+  insertedId: 101
+}
+[
+  {
+    title: 'Кобзар',
+    publication_year: 1840
+  }
+]
+[
+  {
+    title: 'Земля',
+    publication_year: 1902
+  },
+  {
+    title: 'Камінний хрест',
+    publication_year: 1900
+  },
+  {
+    title: 'Лісова пісня',
+    publication_year: 1911
+  },
+  {
+    title: 'Тигролови',
+    publication_year: 1944
+  }
+]
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  title: 'Тестове видання',
+  genres: [
+    'поезія',
+    'демо'
+  ],
+  available: true
+}
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+{
+  books: 10,
+  authors: 10,
+  users: 10
+}
+{
+  phase: 'before',
+  filter: {
+    catalog_code: 'TEST-99991'
+  },
+  stages: [
+    'COLLSCAN'
+  ],
+  nReturned: 1,
+  docsExamined: 100000,
+  keysExamined: 0,
+  timeMs: [
+    26,
+    30,
+    40,
+    40,
+    31
+  ]
+}
+{
+  phase: 'before',
+  filter: {
+    publication_year: 2025
+  },
+  stages: [
+    'COLLSCAN'
+  ],
+  nReturned: 434,
+  docsExamined: 100000,
+  keysExamined: 0,
+  timeMs: [
+    24,
+    24,
+    23,
+    24,
+    23
+  ]
+}
+{
+  phase: 'before',
+  filter: {
+    genres: 'рідкісний жанр'
+  },
+  stages: [
+    'COLLSCAN'
+  ],
+  nReturned: 100,
+  docsExamined: 100000,
+  keysExamined: 0,
+  timeMs: [
+    32,
+    46,
+    32,
+    31,
+    45
+  ]
+}
+{
+  books: 'catalog_code_unique',
+  benchmark: 'catalog_code_unique'
+}
+{
+  books: 'publication_year_1',
+  benchmark: 'publication_year_1'
+}
+{
+  books: 'genres_multikey',
+  benchmark: 'genres_multikey'
+}
+{
+  phase: 'after',
+  filter: {
+    catalog_code: 'TEST-99991'
+  },
+  stages: [
+    'EXPRESS_IXSCAN catalog_code_unique'
+  ],
+  nReturned: 1,
+  docsExamined: 1,
+  keysExamined: 1,
+  timeMs: [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}
+{
+  phase: 'after',
+  filter: {
+    publication_year: 2025
+  },
+  stages: [
+    'FETCH',
+    'IXSCAN publication_year_1'
+  ],
+  nReturned: 434,
+  docsExamined: 434,
+  keysExamined: 434,
+  timeMs: [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}
+{
+  phase: 'after',
+  filter: {
+    genres: 'рідкісний жанр'
+  },
+  stages: [
+    'FETCH',
+    'IXSCAN genres_multikey'
+  ],
+  nReturned: 100,
+  docsExamined: 100,
+  keysExamined: 100,
+  timeMs: [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

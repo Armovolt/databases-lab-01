@@ -1,0 +1,109 @@
+Валідація JSON Schema
+{
+  acknowledged: true,
+  insertedId: 102
+}
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+{
+  rejected: 121,
+  wrongField: 'pages',
+  inserted: 0
+}
+Геопошук у радіусі 20 км
+user_location_2dsphere
+[
+  {
+    name: 'Читач 4',
+    distance_m: 2185
+  },
+  {
+    name: 'Читач 5',
+    distance_m: 3069
+  },
+  {
+    name: 'Читач 3',
+    distance_m: 6438
+  },
+  {
+    name: 'Читач 6',
+    distance_m: 7440
+  },
+  {
+    name: 'Читач 2',
+    distance_m: 10930
+  }
+]
+Версіонування книги з атомарним збереженням попереднього стану
+{
+  title: 'Захар Беркут',
+  pages: 200,
+  version: 3,
+  history: [
+    {
+      version: 1,
+      changedAt: ISODate('2026-12-05T16:11:14.993Z'),
+      snapshot: {
+        title: 'Захар Беркут',
+        pages: 192,
+        available: true
+      }
+    },
+    {
+      version: 2,
+      changedAt: ISODate('2026-12-05T16:11:14.994Z'),
+      snapshot: {
+        title: 'Захар Беркут',
+        pages: 196,
+        available: true
+      }
+    }
+  ]
+}
+Пошук українських словоформ через словник нормалізації
+{
+  query: 'Карпатами',
+  literal: []
+}
+{
+  query: 'Карпати',
+  normalized: [
+    'карпати'
+  ],
+  results: [
+    'Захар Беркут',
+    'Тіні забутих предків'
+  ]
+}
+{
+  query: 'Карпатах',
+  normalized: [
+    'карпати'
+  ],
+  results: [
+    'Захар Беркут',
+    'Тіні забутих предків'
+  ]
+}
+{
+  query: 'Карпатами',
+  normalized: [
+    'карпати'
+  ],
+  results: [
+    'Захар Беркут',
+    'Тіні забутих предків'
+  ]
+}
+{
+  query: 'свободою',
+  normalized: [
+    'свобода'
+  ],
+  results: [
+    'Лісова пісня',
+    'Тигролови'
+  ]
+}

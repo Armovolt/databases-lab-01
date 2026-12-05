@@ -1,0 +1,37 @@
+[
+  {
+    host: 'localhost:27161',
+    state: 'PRIMARY',
+    health: 1
+  },
+  {
+    host: 'localhost:27162',
+    state: 'SECONDARY',
+    health: 1
+  },
+  {
+    host: 'localhost:27163',
+    state: 'SECONDARY',
+    health: 1
+  }
+]
+{
+  primary: 'localhost:27161',
+  acknowledged: true,
+  writeConcern: 3,
+  id: ObjectId('6b14381e79fc73fc4d1bd54a')
+}
+{
+  secondary: 'localhost:27162',
+  replicated: {
+    _id: ObjectId('6b14381e79fc73fc4d1bd54a'),
+    message: 'Перевірка реплікації'
+  }
+}
+{
+  secondary: 'localhost:27163',
+  replicated: {
+    _id: ObjectId('6b14381e79fc73fc4d1bd54a'),
+    message: 'Перевірка реплікації'
+  }
+}

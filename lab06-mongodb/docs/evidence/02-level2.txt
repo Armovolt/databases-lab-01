@@ -1,0 +1,132 @@
+Складний фільтр
+[
+  {
+    title: 'Місто',
+    publication_year: 1928
+  },
+  {
+    title: 'Тигролови',
+    publication_year: 1944
+  },
+  {
+    title: 'Тіні забутих предків',
+    publication_year: 1911
+  }
+]
+Кількість книг і середня кількість сторінок за жанром
+[
+  {
+    _id: 'повість',
+    book_count: 4,
+    avg_pages: 170
+  },
+  {
+    _id: 'поезія',
+    book_count: 2,
+    avg_pages: 224
+  },
+  {
+    _id: 'роман',
+    book_count: 2,
+    avg_pages: 300
+  },
+  {
+    _id: 'драма',
+    book_count: 1,
+    avg_pages: 128
+  },
+  {
+    _id: 'новела',
+    book_count: 1,
+    avg_pages: 96
+  }
+]
+Складені індекси
+available_year
+author_year
+{
+  plan: {
+    isCached: false,
+    stage: 'FETCH',
+    inputStage: {
+      stage: 'IXSCAN',
+      keyPattern: {
+        available: 1,
+        publication_year: -1
+      },
+      indexName: 'available_year',
+      isMultiKey: false,
+      multiKeyPaths: {
+        available: [],
+        publication_year: []
+      },
+      isUnique: false,
+      isSparse: false,
+      isPartial: false,
+      indexVersion: 2,
+      direction: 'forward',
+      indexBounds: {
+        available: [
+          '[true, true]'
+        ],
+        publication_year: [
+          '[inf.0, 1900]'
+        ]
+      }
+    }
+  },
+  docsExamined: 4
+}
+Об'єднання books та authors
+[
+  {
+    title: 'Захар Беркут',
+    author_name: 'Іван Франко',
+    language: 'uk'
+  }
+]
+Представлення доступних книг
+[
+  {
+    title: 'Тигролови',
+    publication_year: 1944,
+    author_name: 'Іван Багряний'
+  },
+  {
+    title: 'Лісова пісня',
+    publication_year: 1911,
+    author_name: 'Леся Українка'
+  },
+  {
+    title: 'Земля',
+    publication_year: 1902,
+    author_name: 'Ольга Кобилянська'
+  },
+  {
+    title: 'Камінний хрест',
+    publication_year: 1900,
+    author_name: 'Василь Стефаник'
+  },
+  {
+    title: 'Захар Беркут',
+    publication_year: 1883,
+    author_name: 'Іван Франко'
+  },
+  {
+    title: 'Енеїда',
+    publication_year: 1798,
+    author_name: 'Іван Котляревський'
+  }
+]
+Вбудований текстовий пошук
+book_text
+[
+  {
+    title: 'Тигролови',
+    score: 1.25
+  },
+  {
+    title: 'Лісова пісня',
+    score: 1.1666666666666667
+  }
+]
