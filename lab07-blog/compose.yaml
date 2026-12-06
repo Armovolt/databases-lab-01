@@ -1,0 +1,15 @@
+name: lab07
+services:
+  postgres:
+    image: postgres:17-alpine
+    ports:
+      - "127.0.0.1:5435:5432"
+    environment:
+      POSTGRES_DB: blog_benchmark
+      POSTGRES_USER: lab07
+      POSTGRES_PASSWORD: lab07-local-demo
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U lab07 -d blog_benchmark"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

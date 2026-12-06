@@ -1,0 +1,7 @@
+users: strict schema validation
+posts: strict schema validation
+categories: strict schema validation
+Incomplete post rejected: DocumentValidationFailure (121)
+posts indexes: _id_, by_author_date, by_category_date, by_date, by_tags, post_text, post_location
+categories unique index: unique_category_name
+Published form entry stored in MongoDB: Тест публікації через вебформу

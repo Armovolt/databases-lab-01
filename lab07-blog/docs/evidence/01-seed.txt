@@ -1,0 +1,11 @@
+
+> lab07-blog@1.0.0 seed
+> node scripts/seed.js
+
+{
+  "users": 20,
+  "categories": 10,
+  "posts": 50,
+  "comments": 200,
+  "database": "blog_system"
+}

@@ -1,0 +1,156 @@
+{
+  "posts": 5000,
+  "comments": 20000,
+  "users": 20,
+  "categories": 10,
+  "versions": {
+    "mongo": "8.0.38",
+    "postgres": "17.12"
+  },
+  "iterations": 30,
+  "measurements": [
+    {
+      "name": "12 latest posts in MongoDB category",
+      "matchingResults": true,
+      "rows": 12,
+      "mongoMedianMs": 0.636,
+      "pgMedianMs": 0.929,
+      "mongoP95Ms": 1.279,
+      "pgP95Ms": 1.393
+    },
+    {
+      "name": "Post details with author and four comments",
+      "matchingResults": true,
+      "rows": 1,
+      "mongoMedianMs": 0.661,
+      "pgMedianMs": 1.354,
+      "mongoP95Ms": 1.059,
+      "pgP95Ms": 2.084
+    },
+    {
+      "name": "Count posts in all categories",
+      "matchingResults": true,
+      "rows": 10,
+      "mongoMedianMs": 3.501,
+      "pgMedianMs": 2.142,
+      "mongoP95Ms": 4.155,
+      "pgP95Ms": 2.514
+    }
+  ],
+  "mongoCategoryPlan": {
+    "winningPlan": {
+      "isCached": false,
+      "stage": "LIMIT",
+      "limitAmount": 12,
+      "inputStage": {
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "title": 1
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "categoryId": 1,
+              "createdAt": -1,
+              "_id": 1
+            },
+            "indexName": "by_category_date",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "categoryId": [],
+              "createdAt": [],
+              "_id": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "categoryId": [
+                "[\"mongodb\", \"mongodb\"]"
+              ],
+              "createdAt": [
+                "[MaxKey, MinKey]"
+              ],
+              "_id": [
+                "[MinKey, MaxKey]"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "documentsExamined": 12
+  },
+  "pgCategoryPlan": {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.28,
+      "Total Cost": 32.95,
+      "Plan Rows": 12,
+      "Plan Width": 96,
+      "Actual Rows": 12,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 5,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "posts_category_date",
+          "Relation Name": "posts",
+          "Alias": "posts",
+          "Startup Cost": 0.28,
+          "Total Cost": 1361.62,
+          "Plan Rows": 500,
+          "Plan Width": 96,
+          "Actual Rows": 12,
+          "Actual Loops": 1,
+          "Index Cond": "(category_id = 'mongodb'::text)",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 5,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.073,
+    "Triggers": [],
+    "Execution Time": 0.045
+  }
+}

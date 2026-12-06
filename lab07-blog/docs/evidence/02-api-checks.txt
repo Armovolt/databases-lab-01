@@ -1,0 +1,10 @@
+
+> lab07-blog@1.0.0 verify
+> node scripts/verify.js
+
+Level 1: counts and aggregation {"posts":50,"views":16525,"comments":200,"averageComments":4,"topAuthors":10,"categories":10}
+Level 2: paging, multiple tags and full text {"page1":6,"page2":6,"multipleTags":5,"text":1}
+Views, vote and cache {"views":1,"vote":-1,"cache":["MISS","HIT","MISS after write"]}
+Level 3: history and geography {"current":2,"stored":1,"distanceKm":0}
+Moderation, nested replies and notifications {"publishedRoots":1,"nestingDepth":3,"statuses":["pending","approved","rejected"],"notifications":4,"markedRead":true}
+HTTP verification passed

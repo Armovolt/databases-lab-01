@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Блог про дані</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">б</span>Блог про дані</a>
+      <nav aria-label="Розділи блогу">
+        <a href="#home">Дописи</a>
+        <a href="#analytics">Аналітика</a>
+        <a href="#nearby">За координатами</a>
+        <a href="#moderation" data-admin hidden>Модерація</a>
+        <a href="#notifications" data-author hidden>Сповіщення</a>
+      </nav>
+      <div class="account">
+        <label for="profile">Навчальний профіль</label>
+        <select id="profile" aria-label="Навчальний профіль"></select>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="app" tabindex="-1"><p>Завантаження блогу…</p></main>
+  <footer class="shell footer">Лабораторна робота №7 · MongoDB і Express</footer>
+</body>
+</html>
